@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -48,6 +47,7 @@ app.use((err, req, res, next) => {
     const code = err.publicStatus || (err.status === 400 ? 400 : 500);
     res.status(code).json({message:err.publicStatus ? err.message : 'Request failed.'});
 });
+
 // Health check
 app.get("/api/health", (req, res) => {
     res.json({
@@ -76,4 +76,8 @@ const start = async () => {
     }
 };
 
-start();
+if (!process.env.VERCEL) {
+    start();
+}
+
+export default app;
